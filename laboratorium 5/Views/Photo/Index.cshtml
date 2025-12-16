@@ -1,0 +1,56 @@
+﻿@model IEnumerable<Photo>
+
+<h2>Dawid Ogiela 15777</h2>
+
+<h2>Lista zdjęć</h2>
+
+<p>
+    <a asp-controller="Photo" asp-action="Create" class="btn btn-success">Dodaj zdjęcie</a>
+    <a asp-controller="Author" asp-action="Index" class="btn btn-primary">Przejdź do autorów</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Opis</th>
+            <th>Aparat</th>
+            <th>Autor</th>
+            <th>Rozdzielczość</th>
+            <th>Format</th>
+            <th>Data dodania</th>
+            <th>Akcje</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var photo in Model)
+        {
+            <tr>
+                <td>@photo.Description</td>
+                <td>@photo.Camera</td>
+                <td>@photo.AuthorName</td>
+                <td>@photo.Resolution</td>
+                <td>@photo.Format</td>
+                <td>@photo.Created.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@photo.Id" class="btn btn-sm btn-warning">Edytuj</a>
+                    <a asp-action="Details" asp-route-id="@photo.Id" class="btn btn-sm btn-info">Szczegóły</a>
+                    <a asp-action="Delete" asp-route-id="@photo.Id" class="btn btn-sm btn-danger">Usuń</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (ViewBag.TotalPages > 1)
+{
+    <nav aria-label="Stronicowanie">
+        <ul class="pagination">
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+            {
+                <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@i">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

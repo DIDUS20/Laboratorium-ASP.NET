@@ -1,0 +1,14 @@
+﻿@model laboratorium_5.Models.Author
+
+<h2>Dodaj autora</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-2">Zapisz</button>
+    <a asp-action="Index" class="btn btn-secondary mt-2">Anuluj</a>
+</form>
+

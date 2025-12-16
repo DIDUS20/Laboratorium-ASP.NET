@@ -1,0 +1,30 @@
+﻿@using laboratorium_4.Models
+@model Photo
+<form asp-action="Create" method="post">
+    <label asp-for="Description"></label>
+    <input asp-for="Description" class="form-control" />
+
+
+    <label asp-for="Author"></label>
+    <input asp-for="Author" class="form-control" />
+
+
+    <label asp-for="Camera"></label>
+    <input asp-for="Camera" class="form-control" />
+
+
+    <label asp-for="Category"></label>
+    <select asp-for="Category" class="form-control"
+            asp-items="@Html.GetEnumSelectList<PhotoCategory>()"></select>
+
+
+    <label asp-for="Format"></label>
+    <input asp-for="Format" class="form-control" />
+
+
+    <label asp-for="Resolution"></label>
+    <input asp-for="Resolution" class="form-control" />
+
+
+    <button class="btn btn-success mt-3">Zapisz</button>
+</form>

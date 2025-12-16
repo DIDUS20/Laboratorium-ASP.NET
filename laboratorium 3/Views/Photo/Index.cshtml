@@ -1,0 +1,28 @@
+﻿@model Dictionary<int, Photo>
+
+
+<h2>Lista zdjęć</h2>
+
+
+<a class="btn btn-primary mb-3" asp-action="Create">Dodaj zdjęcie</a>
+
+
+<table class="table">
+    <tr>
+        <th>Autor</th>
+        <th>Aparat</th>
+        <th>Akcje</th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Value.Author</td>
+            <td>@item.Value.Camera</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.Value.Id">Szczegóły</a> |
+                <a asp-action="Edit" asp-route-id="@item.Value.Id">Edytuj</a> |
+                <a asp-action="Delete" asp-route-id="@item.Value.Id">Usuń</a>
+            </td>
+        </tr>
+    }
+</table>

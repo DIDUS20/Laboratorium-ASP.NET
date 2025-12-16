@@ -1,0 +1,11 @@
+﻿@model Photo
+
+<h2>Usuń zdjęcie</h2>
+
+<h3>Czy na pewno chcesz usunąć zdjęcie: @Model.Description?</h3>
+
+<form asp-action="Delete" asp-controller="Photo" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Usuń</button>
+    <a asp-action="Index" class="btn btn-secondary">Anuluj</a>
+</form>

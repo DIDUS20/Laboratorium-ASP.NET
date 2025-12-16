@@ -1,0 +1,13 @@
+﻿@model Photo
+
+<h3>Czy na pewno chcesz usunąć to zdjęcie?</h3>
+
+<p><strong>@Model.Description</strong></p>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    @Html.AntiForgeryToken()
+
+    <button type="submit" class="btn btn-danger">Tak, usuń</button>
+    <a asp-action="Index" class="btn btn-secondary">Anuluj</a>
+</form>

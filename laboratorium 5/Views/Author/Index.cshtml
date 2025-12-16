@@ -1,0 +1,30 @@
+﻿@model List<laboratorium_5.Models.Author>
+
+<h2>Autorzy</h2>
+
+<div class="mb-3">
+    <a asp-controller="Photo" asp-action="Index" class="btn btn-secondary">
+        📷 Zdjęcia
+    </a>
+
+    <a asp-action="Create" class="btn btn-success">
+        ➕ Dodaj autora
+    </a>
+</div>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nazwa</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var author in Model)
+        {
+            <tr>
+                <td>@author.Id</td>
+                <td>@author.Name</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,17 @@
+﻿@model Photo
+
+
+<h2>Szczegóły zdjęcia</h2>
+
+
+<ul>
+    <li>Autor: @Model.Author</li>
+    <li>Aparat: @Model.Camera</li>
+    <li>Opis: @Model.Description</li>
+    <li>Data: @Model.Created</li>
+    <li>Rozdzielczość: @Model.Resolution</li>
+    <li>Format: @Model.Format</li>
+</ul>
+
+
+<a asp-action="Index">Powrót</a>
